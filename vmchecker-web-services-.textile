@@ -2,7 +2,12 @@ The communication between client UI and vmchecker server will be performed using
 
 The following services will be available:
 
-h3. login 
+h2. Authentication process
+
+Authentication will be implemented by using session variables (in php) or Cookie variables in Python, and the exchange of the session id will be performed transparently to the UI application, by using standard headers. So any other call made later to the services won't need data like username, since all request will be associated with an unique user, and any data about him can be deducted on the server counterpart. 
+Using session variables taints a little the REST service-oriented architecture, but for now it should be fine. 
+
+h3. authenticate
 
 +Method+: *POST*
 
@@ -10,7 +15,34 @@ h3. login
 * <b>username</b>
 * <b>password</b>
 
-+Result+: <b>None</b>. The result of the authentication will be verified by checking a cookie's value. 
++Result+: an AuthenticationResponse object, with the following fields: 
+* <b>status</b>: boolean indicating that authentication process failed or not 
+* <b>username</b>: recorded username - it can be different from the sent credential and it will be used for display in the right corner of the header
+* <b>info</b>: useful for changing reasons of failure
+
+h3. checkAuthentication 
+
+This will just check if the session variable is associated with a certain user. 
+
++Method+: *GET*
+
++Parameters+: *None*
+
++Result+: an AuthenticationResponse object, with the same fields from the latter service.
+
+h3. logout
+
+Will destroy the session variable and  the cookie associated within the browser. 
+
++Method+: *POST*
+
++Parameters+: *None*
+
++Result+: *None*
+
+h2. Data retrieval 
+
+All of the following request should be allowed only for authenticated users, so all of them should be implemented with a layer of authentication checking that basically checks the session variable associated with the sender. Notice that this session id will be automatically sent through a cookie, so additional data parameters are not required. 
 
 h3. getCourses 
 
@@ -41,7 +73,6 @@ h3. uploadAssignment
 +Parameters+: 
 * <b>courseId</b> 
 * <b>assignmentId</b> 
-* <b>username</b> 
 * <b>archiveFile</b> 
 
 +Result+: 
@@ -55,7 +86,6 @@ h3. getResults
 +Parameters+: 
 * <b>courseId</b> 
 * <b>assignmentId</b> 
-* <b>username</b> 
 
 +Result+: 
 * <b>resultLog</b>: this is the dump that illustrates the actual status of the submission or the results. For now it will not be interpreted at all. 
