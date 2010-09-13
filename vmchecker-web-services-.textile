@@ -1,0 +1,54 @@
+The communication between client UI and vmchecker server will be performed using REST-RPC requests. The content of the data exchanged will be encoded in JSON format. 
+
+The following services will be available:
+
+h3. login 
+
+Parameters: 
+* <b>username</b>
+* <b>password</b>
+
+Result: 
+<b>None</b>. The result of the authentication will be verified by checking a cookie's value. 
+
+h3. getCourses 
+
+Paramaters: 
+<b>None</b>
+
+Result: 
+An object will the following fields: 
+* <b>id</b>: course id, a text without spaces or other URL non-friendly characters. Examples: pso, so, cpl
+* <b>title</b>: course title. Example: 'Sisteme de Operare' 
+
+h3. getAssignments 
+
+Parameters: 
+* <b>courseId</b> 
+
+Result: 
+Array of assignment objects. An assignment object contains the following fields: 
+* <b>assignmentId</b>: a key for the assignment. Example: 'tema1-lin'
+* <b>assignmentTitle</b>
+* <b>deadline</b> 
+
+h3. uploadAssignment 
+
+Parameters: 
+* <b>courseId</b> 
+* <b>assignmentId</b> 
+* <b>username</b> 
+* <b>archiveFile</b> 
+
+Result: 
+* <b>status</b> 
+* <b>dumpLog</b>
+
+h3. getResults 
+
+Parameters: 
+* <b>courseId</b> 
+* <b>assignmentId</b> 
+* <b>username</b> 
+Result: 
+* <b>resultLog</b>: this is the dump that illustrates the actual status of the submission or the results. For now it will not be interpreted at all. 
