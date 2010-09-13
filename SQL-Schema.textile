@@ -1,4 +1,6 @@
 <pre><code>
+-- vim: set filetype=sql
+
 CREATE TABLE courses {
     cid INT NOT NULL AUTO_INCREMENT,
     name VARCHAR NOT NULL,
@@ -18,6 +20,7 @@ CREATE TABLE assignments (
     maxgrade INT NOT NULL,              -- eg. 10 or 100
 
     PRIMARY KEY (aid),
+    FOREIGN KEY (cid) REFERENCES courses(cid),
     UNIQUE (name, cid)
 )
 
@@ -44,6 +47,7 @@ CREATE TABLE teachers {
     uid INT NOT NULL,
     cid INT NOT NULL,                   -- course he/she is teaching
 
+    FOREIGN KEY (uid) REFERENCES users(uid),
     UNIQUE (uid, cid)
 }
 
@@ -52,6 +56,7 @@ CREATE TABLE assistants {
     uid INT NOT NULL,
     aid INT NOT NULL,                   -- assignment he/she can grade
 
+    FOREIGN KEY (uid) REFERENCES users(uid),
     UNIQUE (uid, aid)
 }
 
@@ -63,6 +68,8 @@ CREATE TABLE submissions (
     upload DATE,                        -- when was it uploaded
     grade REAL,                         -- grade to be displayed, normally 
 
+    FOREIGN KEY (aid) REFERENCES assistants(aid),
+    FOREIGN KEY (uid) REFERENCES users(uid),
     PRIMARY KEY (sid)
 )
 
@@ -76,5 +83,8 @@ CREATE TABLE comments (
     delta REAL,                         -- adjusts grade
 
     PRIMARY KEY (cid)
+    FOREIGN KEY (cid) REFERENCES courses(aid),
+    FOREIGN KEY (aid) REFERENCES assistants(aid),
+    FOREIGN KEY (uid) REFERENCES users(uid),
 )
 </pre></code>
