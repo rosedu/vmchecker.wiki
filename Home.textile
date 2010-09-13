@@ -22,6 +22,6 @@ este activ dezvoltat și ne propunem să adăugăm noi caracteristici incluzând
 Prin intermediul "stagiipebune.ro":http://www.stagiipebune.ro/stagii.html&id=504&category=43&city=Bucuresti anul acesta doi dintre voi își
 pot face practica de vara cu noi. Așteptăm CV-urile voastre.
 
-Căutați-ne pe "lista":mailto:vmchecker-dev@lists.rodedu.org noastră de discuții pentru mai multe detalii.
+Căutați-ne pe "lista":mailto:vmchecker-dev@lists.rosedu.org noastră de discuții pentru mai multe detalii.
 
 Echipa vmchecker
