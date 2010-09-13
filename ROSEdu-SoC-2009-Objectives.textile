@@ -21,6 +21,16 @@ h2. Timetable: 4 weeks
 * 3rd week: 20 July - 26 July
 * 4th week: 27 July - 31 July
 
+h2. Libvirt Based Executor
+* Done: *0%*
+* Who: Mihai
+* Estimated hours left: *<tt>240h</tt>*
+* Estimated day of finish: *22 July*
+* Task description
+** <tt>&nbsp;120h</tt> Vmexecutor for each vm
+** <tt>&nbsp;120h</tt> Compatible vmexecutor for multiple vm
+* Technology used: python + python bindings
+
 
 h2. UI design
 
