@@ -1,5 +1,5 @@
 <pre><code>
--- vim: set filetype=sql
+-- vim: set filetype=sql: --
 
 CREATE TABLE courses {
     cid INT NOT NULL AUTO_INCREMENT,
@@ -82,9 +82,9 @@ CREATE TABLE comments (
     comment VARCHAR,                    -- comment
     delta REAL,                         -- adjusts grade
 
-    PRIMARY KEY (cid)
+    PRIMARY KEY (cid),
     FOREIGN KEY (cid) REFERENCES courses(aid),
     FOREIGN KEY (aid) REFERENCES assistants(aid),
-    FOREIGN KEY (uid) REFERENCES users(uid),
+    FOREIGN KEY (uid) REFERENCES users(uid)
 )
 </pre></code>
