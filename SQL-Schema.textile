@@ -1,16 +1,24 @@
 <pre><code>
 CREATE TABLE assignments (
-    aid INT NOT NULL,
+    aid INT NOT NULL AUTO_INCREMENT,
     name VARCHAR NOT NULL UNIQUE,
     url VARCHAR,
     repository VARCHAR NOT NULL,        -- local path repository
+    timeout INT NOT NULL,
+
     PRIMARY KEY (aid)
+)
+
+-- no penalty occurs during holydays
+CREAT TABLE holydays (
+    start DATE NOT NULL,
+    end DATE NOTE NULL
 )
 
 -- The email & twitter fields will be used to inform the
 -- user when the submission was evaluated.
 CREATE TABLE users (
-    uid INT NOT NULL,
+    uid INT NOT NULL AUTO_INCREMENT,
     username VARCHAR NOT NULL UNIQUE,   -- from LDAP
     fullname VARCHAR,                   -- from LDAP/profile
     email VARCHAR,                      -- from LDAP/profile
@@ -24,8 +32,9 @@ CREATE TABLE superusers {
     aid INT NOT NULL
 }
 
+-- Each homework upload is called a submission.
 CREATE TABLE submissions (
-    sid INT NOT NULL,
+    sid INT NOT NULL AUTO_INCREMENT,
     aid INT NOT NULL,                   -- assignment id
     uid INT NOT NULL,                   -- user id
     upload DATE,                        -- when was it uploaded
@@ -35,7 +44,7 @@ CREATE TABLE submissions (
 )
 
 CREATE TABLE comments (
-    cid INT NOT NULL,
+    cid INT NOT NULL AUTO_INCREMENT,
     sid INT NOT NULL,                   -- submission id
     uid INT NOT NULL,                   -- who made the comment
     filename VARCHAR,                   -- if NULL, @submission
