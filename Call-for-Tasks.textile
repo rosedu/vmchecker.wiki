@@ -1,4 +1,4 @@
-h3. .vmcheckerc
+h3. ~.vmcheckerc~ brtzsnr: almost done
 
 Coordinator: luciang
 
