@@ -29,7 +29,7 @@ h3. getAssignments
 +Parameters+: 
 * <b>courseId</b> 
 
-Result: Array of assignment objects. An assignment object contains the following fields: 
++Result+: Array of assignment objects. An assignment object contains the following fields: 
 * <b>assignmentId</b>: a key for the assignment. Example: 'tema1-lin'
 * <b>assignmentTitle</b>
 * <b>deadline</b> 
