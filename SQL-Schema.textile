@@ -27,8 +27,8 @@ CREATE TABLE assignments (
 -- no penalty occurs during holidays
 -- XXX per course?
 CREATE TABLE holidays (
-    start DATE NOT NULL,
-    end DATE NOT NULL
+    kickoff DATE NOT NULL,              -- when the holiday starts
+    finish DATE NOT NULL                -- when the holiday ends
 );
 
 -- The email & twitter fields will be used to inform the
