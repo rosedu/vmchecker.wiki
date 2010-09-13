@@ -1,4 +1,5 @@
 h3. .vmcheckerc
+
 Coordinator: luciang
 
 Eliminat @$VMCHECKER_ROOT@ si mutat in .vmcheckerrc impreuna cu celelalte
