@@ -12,6 +12,7 @@ $ git clone git@github.com:brtzsnr/vmchecker.git
 #* Request code review on the mailing list. Wait for your code to be pulled into the main repository.
 
 h3. How to submit your first homework (from CLI)
+
 # First integrate last changes from Alexandru (TODO: remove this when changes go into the main repository)
 <pre><code>
 $ git remote add brtzsnr git://github.com/brtzsnr/vmchecker.git
