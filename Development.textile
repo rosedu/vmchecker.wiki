@@ -3,8 +3,7 @@ h3. Download the sources
 # Join our mailing list: @vmchecker-dev@rosedu.org@. You'll need to "register":http://lists.rosedu.org/cgi-bin/mailman/admin/vmchecker-dev first.
 # Fork your code
 #* fork "vmchecker":http://github.com/vmchecker/network on github.
-# Download the sources (replace brtzsnr with your github username)<pre><code>
-$ git clone git@github.com:brtzsnr/vmchecker.git
+# Download the sources (replace brtzsnr with your github username)<pre><code>$ git clone git@github.com:brtzsnr/vmchecker.git
 </code></pre>
 # Make your changes.
 #* Verify python sources using "pylint":http://www.logilab.org/857
