@@ -10,10 +10,13 @@ CREATE TABLE assignments (
 -- The email & twitter fields will be used to inform the
 -- user when the submission was evaluated.
 
+-- Superusers can grade homeworks.
+
 CREATE TABLE users (
     uid INT NOT NULL,
     username VARCHAR NOT NULL UNIQUE,   -- from LDAP
     fullname VARCHAR,                   -- from LDAP/profile
+    superuser BOOLEAN,                  -- 
     email VARCHAR,                      -- from LDAP/profile
     twitter VARCHAR,                    -- from profile
     PRIMARY KEY (uid)
@@ -32,6 +35,7 @@ CREATE TABLE submissions (
 CREATE TABLE comments (
     cid INT NOT NULL,
     sid INT NOT NULL,                   -- submission id
+    uid INT NOT NULL,                   -- who made the comment
     filename VARCHAR,                   -- if NULL, @submission
     line INT,                           -- if NULL, @file
     comment VARCHAR,                    -- comment
