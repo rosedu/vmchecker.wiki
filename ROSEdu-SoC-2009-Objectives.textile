@@ -24,13 +24,14 @@ h2. Timetable: 4 weeks
 
 h2. UI design
 
-* Done: *50%*
+* Done: *40%*
 * Who: Alexandru, Claudiu, Lucian
-* Estimated hours left: *<tt>4h</tt>*
+* Estimated hours left: *<tt>5h</tt>*
 * Estimated day of finish: *to be decided*
 * Breakdown of tasks
 ** -<tt>&nbsp;2h</tt> Use case [[scenarios]]-
 ** <tt>&nbsp;4h</tt> Interface graphics
+** <tt>&nbsp;1h</tt> Update the SQL schema
 
 h2. Stage
 
@@ -41,8 +42,29 @@ h2. Stage
 * Breakdown of task
 ** -<tt>&nbsp;0h</tt> Nothing-
 ** <tt>&nbsp;1h</tt> Write an assignment text
+** <tt>&nbsp;2h</tt> Automation
 ** <tt>&nbsp;4h</tt> Write test solutions
 *** <tt>&nbsp;1h</tt> A working solution
 *** <tt>&nbsp;1h</tt> Compilation error
 *** <tt>&nbsp;1h</tt> Compilation times out
 *** <tt>&nbsp;1h</tt> Solution times out
+
+h2. Testing
+
+* Done: *0%*
+* Who: Lucia
+* Estimated hours left: *<tt>20h</tt>*
+* Estimated day of finish: *31 July*
+* Breakdown of task
+** provide a testing plan
+** check unittests & help developers improve coverage
+
+h2. Storer
+
+* Done: *0%*
+* Who: Alexandru
+* Estimated hours left: *<tt>20h</tt>*
+* Estimated day of finish: *12 July*
+* Breakdown of task
+** <tt>&nbsp;5h</tt> design a new scheme scheme to work with the repository
+** <tt>&nbsp;5h</tt> implement the new scheme
