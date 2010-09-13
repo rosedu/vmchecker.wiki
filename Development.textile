@@ -11,7 +11,7 @@ h3. Download the sources
 
 h3. How to submit your first homework (from CLI)
 
-# First integrate last changes from Alexandru (TODO: remove this when changes go into the main repository) <pre><code>$ git remote add brtzsnr git://github.com/brtzsnr/vmchecker.git
+# First integrate last changes from Alexandru (%{color:red}TODO%: remove this when changes go into the main repository) <pre><code>$ git remote add brtzsnr git://github.com/brtzsnr/vmchecker.git
 $ git pull brtzsnr master
 </code></pre>
 # Copy @examples/.vmcheckerrc@ to @/.vmcheckerrc@ and edit the root & the repository paths<pre><code>$ cp examples/.vmcheckerrc ~/.vmcheckerrc
