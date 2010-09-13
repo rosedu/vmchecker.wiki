@@ -1,6 +1,6 @@
 # Join our mailing list: vmchecker-dev&#64;rosedu.org. You'll need to "register":http://lists.rosedu.org/cgi-bin/mailman/admin/vmchecker-dev first.
 # Fork your code.
-#* http://github.com/vmchecker/vmchecker/network: git://github.com/vmchecker/vmchecker.git - main repository
+#* fork "vmchecker":http://github.com/vmchecker/vmchecker/network on github
 # Make your changes.
 #* Verify python sources using "pylint":http://www.logilab.org/857
 #* Request code review on the mailing list. Wait for your code to be pulled into the main repository.
