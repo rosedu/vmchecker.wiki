@@ -1,4 +1,4 @@
-h3. .vmcheckerc (luciang)
+# <b>.vmcheckerc (luciang)</b>
 
 Eliminat @$VMCHECKER_ROOT@ si mutat in .vmcheckerrc impreuna cu celelalte
 configuratii (inclusiv pentru scripturile locale).
@@ -16,36 +16,36 @@ probabil ca aici va trebui regandit modul de configurare. sugestie:
 # h3. unificat interfata pentru updatedb si resubmit (brtzsnr)
 
 
-h3. interfata grafica
+# <b>interfata grafica</b>
 
 
-h3. rescrierea executorului in python, si spargerea lui astfel incat sa avem un executor/masina
+# <b>rescrierea executorului in python, si spargerea lui astfel incat sa avem un executor/masina</b>
 
 
-h3. commander pluginabil
+# <b>commander pluginabil</b>
 
 
-h3. paralelizare queue_manager (sa se poata rula doua masini virtuale in acelasi timp)
+# <b>paralelizare queue_manager (sa se poata rula doua masini virtuale in acelasi timp)</b>
 
 
-h3. locking pentru queue_manager (am avut probleme cu queue managerul
+# <b>locking pentru queue_manager (am avut probleme cu queue managerul</b>
 care se rula de doua ori)
 
 
-h3. timeout configurabil si la nivel de cpu (nu real time cum e acum)
+# <b>timeout configurabil si la nivel de cpu (nu real time cum e acum)</b>
 
 
-h3. eliminare taskuri vechi din coada (gen, daca BS trimite aceeasi
+# <b>eliminare taskuri vechi din coada (gen, daca BS trimite aceeasi</b>
 tema de 5 ori, doar ultima sa fie reevaluata)
 
 
-h3. calcularea penalizarii la afisarea notei
+# <b>calcularea penalizarii la afisarea notei</b>
 
 
-h3. Suport pentru o listă de intervale în care nu se calculează deadline-urile
+# <b>Suport pentru o listă de intervale în care nu se calculează deadline-urile</b>
 
 
-h3. libvirt based executor
+# <b>libvirt based executor</b>
 
 libvirt supports:
 * The Xen hypervisor on Linux and Solaris hosts.
@@ -57,26 +57,26 @@ libvirt supports:
 * Storage on IDE/SCSI/USB disks, FibreChannel, LVM, iSCSI, NFS and
 filesystems
 
-h3.  vmexecutor în python (redenumit la vmware_executor pentru că o să avem și libvirt_executor ș.a.)
+# <b> vmexecutor în python (redenumit la vmware_executor pentru că o să avem și libvirt_executor ș.a.)</b>
 
 
-h3.  apel de metode din module, nu exec cum e acum
+# <b> apel de metode din module, nu exec cum e acum</b>
 
 
-h3. buton de resubmit pentru studenți cu limitare configurabilă (max gen 3 resubmituri pentru o aceeași temă)
+# <b>buton de resubmit pentru studenți cu limitare configurabilă (max gen 3 resubmituri pentru o aceeași temă)</b>
 
-h3. vmchecker_status implementat similar cu queue_manager: cu inotify pus pe evenimente de apariție de fișiere și dispariție. Pentru a avea o ordine în evaluare.
+# <b>vmchecker_status implementat similar cu queue_manager: cu inotify pus pe evenimente de apariție de fișiere și dispariție. Pentru a avea o ordine în evaluare.</b>
 
 
-h3. bash_completion pentru resubmit.py -a (caută toate temele) -u (caută toți utilizatorii care au trimis tema de la -a, dacă asta e
+# <b>bash_completion pentru resubmit.py -a (caută toate temele) -u (caută toți utilizatorii care au trimis tema de la -a, dacă asta e</b>
 specificată).
 
 
-h3. posibilitatea de a adăuga teme din interfața web, de a modifica deadline-uri, etc. 
+# <b>posibilitatea de a adăuga teme din interfața web, de a modifica deadline-uri, etc. </b>
 
 
-h3. posibilitatea de a edita fișierul de note din interfața web, având la dispoziție sursele din archive/ și fișierele rezultat din results/
+# <b>posibilitatea de a edita fișierul de note din interfața web, având la dispoziție sursele din archive/ și fișierele rezultat din results/</b>
 
 
-h3. scăderea automată a întârzierii la afișare, pe baza datelor din nota, dacă corectorul nu dorește scăderea pentru că a fost o
+# <b>scăderea automată a întârzierii la afișare, pe baza datelor din nota, dacă corectorul nu dorește scăderea pentru că a fost o</b>
 întârziere mică va pune un  +0.25 eliminare depunctare pentru câteva milisecunde.
