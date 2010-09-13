@@ -5,14 +5,15 @@ Eliminat @$VMCHECKER_ROOT@ si mutat in .vmcheckerrc impreuna cu celelalte
 configuratii (inclusiv pentru scripturile locale).
 probabil ca aici va trebui regandit modul de configurare. sugestie:
 
+<pre>
 <code>
- [course]
-
- [homework default] ...
-
- [homework 1-minishell-linux] ...
-
+[course]
+...
+[homework default]
+...
+[homework 1-minishell-linux]
 </code>
+</pre>
 
 h3. interfata grafica
 
