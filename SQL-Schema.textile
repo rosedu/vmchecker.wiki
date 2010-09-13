@@ -1,7 +1,7 @@
 <pre><code>
 CREATE TABLE assignments (
     aid INT NOT NULL,
-    name VARCHAR NOT NULL,
+    name VARCHAR NOT NULL UNIQUE,
     url VARCHAR,
     repository VARCHAR NOT NULL,        -- local path repository
     PRIMARY KEY (aid)
@@ -9,7 +9,7 @@ CREATE TABLE assignments (
 
 CREATE TABLE users (
     uid INT NOT NULL,
-    name VARCHAR NOT NULL,
+    name VARCHAR NOT NULL UNIQUE,
     PRIMARY KEY (uid)
 )
 
