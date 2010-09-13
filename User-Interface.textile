@@ -1,0 +1,3 @@
+Technologies to look into:
+* "Pygments":http://pygments.org/
+* "Django":http://www.djangoproject.com/
