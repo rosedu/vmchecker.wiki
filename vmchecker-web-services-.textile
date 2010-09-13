@@ -78,7 +78,7 @@ h3. getResults
 * <b>assignmentId</b> 
 
 +Result+: 
-* <b>resultLog</b>: this is the dump that illustrates the actual status of the submission or the results. For now it will not be interpreted at all. 
+* <b>resultFiles</b>: a dictionary with all the result files relevant to the student. An entry in this dictionary is of the form "file name" : "file contents". The names of the files are descriptions like "The stdout of the build process", or "Grade and comments". The contents of the files do not contain HTML markup and are preformatted using whitespace and newlines. NOTE: we need to enclose the files dictionary in a resultFiles entry to be able to distinguish between exceptions, which are also represented as json objects (see bellow), and normal behavior.
 
 
 h2. Error handling and reporting 
