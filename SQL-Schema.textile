@@ -5,7 +5,6 @@ CREATE TABLE assignments (
     url VARCHAR,
     repository VARCHAR NOT NULL,        -- local path repository
     timeout INT NOT NULL,
-
     PRIMARY KEY (aid)
 )
 
