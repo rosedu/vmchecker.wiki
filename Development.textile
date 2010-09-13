@@ -4,4 +4,6 @@
 #* "brtzsnr":http://github.com/brtzsnr/vmchecker/network: git://github.com/brtzsnr/vmchecker.git - Alexandru's fork
 #* "luciang":http://github.com/luciang/vmchecker/network: git://github.com/luciangr/vmchecker.git - Lucian's fork
 #* Usually you want to fork from Alexandru or Lucian since their forks are more up to date.
-# Make your changes. Request code review on the mailing list. Wait for your code to be pulled into the main repository.
+# Make your changes.
+#* Verify python sources using "pylint":http://www.logilab.org/857
+#* Request code review on the mailing list. Wait for your code to be pulled into the main repository.
