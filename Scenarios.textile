@@ -2,14 +2,11 @@
 *** widget
 * autentificare
 
+h2. Student
 
-Workflow:
-Student
+*Role*: send homeworks
 
 * login
-%* editare cateva date personale
-% * email
-% * twitter
 * vizualizare
 ** sa vada rezultate temelor lui
 ** sa vada starea checkerului
@@ -41,8 +38,9 @@ Q lista: rezultate publice? sau doar statistica/graf?
 ----
 
 
-Asistent:
-+++ Student
+h2. Asistent
+
+*Role*: grade homeworks
 
 * adauge tema
 ** solutie
@@ -68,10 +66,12 @@ Asistent:
 *** modificare
 *** stergere
 
-Teacher:
-* adauga asistenti
+h2. Teacher
 
+*Role*: assigns assistens
 
-Admin:
-adaugare cursuri + powerusersAdauga asistenti
-http://.../admin
+h2. Admin
+
+*Role*: creates courses and assigns teachers
+
+Has a different/separate interface: http://.../admin
