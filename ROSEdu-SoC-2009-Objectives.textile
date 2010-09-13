@@ -70,3 +70,13 @@ h2. New storing scheme
 ** <tt>&nbsp;5h</tt> implement the new scheme
 
 h3. Description
+
+h2. New compute penalty function
+
+* Done: *0%*
+* Who: Irina
+* Estimated hours left: *<tt>5h</tt>*
+* Estimated day of finish: *15 July*
+* Breakdown of task
+** <tt>&nbsp;1h</tt> design a new scheme scheme for computing penalties
+** <tt>&nbsp;4h</tt> implement the new scheme
