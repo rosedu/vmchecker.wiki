@@ -43,22 +43,22 @@ CREATE TABLE users (
 );
 
 -- Teachers can assign assistants to the course
-CREATE TABLE teachers {
+CREATE TABLE teachers (
     uid INT NOT NULL,
     cid INT NOT NULL,                   -- course he/she is teaching
 
     FOREIGN KEY (uid) REFERENCES users(uid),
     UNIQUE (uid, cid)
-}
+);
 
 -- Assistants can create grade assignments
-CREATE TABLE assistants {
+CREATE TABLE assistants (
     uid INT NOT NULL,
     aid INT NOT NULL,                   -- assignment he/she can grade
 
     FOREIGN KEY (uid) REFERENCES users(uid),
     UNIQUE (uid, aid)
-}
+);
 
 -- Each homework upload is called a submission.
 CREATE TABLE submissions (
