@@ -28,7 +28,8 @@ CREATE TABLE users (
 -- Superusers can grade assignments
 CREATE TABLE superusers {
     uid INT NOT NULL,
-    aid INT NOT NULL
+    aid INT NOT NULL,
+    owner BOOLEAN NOT NULL
 }
 
 -- Each homework upload is called a submission.
