@@ -1,0 +1,77 @@
+* integrare cu moodle
+  * widget
+* autentificare
+
+
+Workflow:
+Student
+
+#. login
+%#. editare cateva date personale
+% #. email
+% #. twitter
+#. vizualizare
+ #. sa vada rezultate temelor lui
+ #. sa vada starea checkerului
+  #. se actulizeaza automat
+#. selectare materie
+#. selecteze tema
+ #. link catre enunt
+ #. testele publice
+ #. urcat solutie
+  #. vede status statusul 
+  #. confirmare rezultat cand se termina evaluarea
+ #. vede rezultate trimITERILOR
+  #. vede sursele
+  #. outputul
+   #. compilare
+    #. warninguri
+   #. rulare
+  #. comentariile celui care a corectat (+- punctaj)
+  #. punctajul
+  #. penalizarea
+   #. timp
+   #. warninguri
+   #. de la asistent
+ #. recorectare tema deja trimisa (posibil versiuni mai vechi)
+ #. vede istorie
+
+Q lista: comentariile publice?
+Q lista: rezultate publice? sau doar statistica/graf?
+----
+
+
+Asistent:
++++ Student
+
+#. adauge tema
+ #. solutie
+ #. link catre enunt
+ #. deadline
+ #. teste private/publice
+ #. etc (workflow configurare tema)
+#. adaugat vacante
+#. selectare materie/tema/student  (OR inclusiv)
+ #. vizualizare note studenti
+#. workflow de corectare tema
+ #. vede sursele
+  #. keyworduri de bolduit (regexp)
+ #. outputul: compilare/rulare
+ #. feedback - vede sursele si adauga comentarii (+- grade)
+  #. comentarii la nivel de linie
+  #. clnd fisier
+  #. clnd instanta de upload
+ #. comentarii:
+  #. notare (+- penality): text + delta
+   #. eg: -0.3 memory leak
+  #. adaugare
+  #. modificare
+  #. stergere
+
+Teacher:
+#. adauga asistenti
+
+
+Admin:
+adaugare cursuri + powerusersAdauga asistenti
+http://.../admin
