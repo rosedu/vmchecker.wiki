@@ -1,8 +1,0 @@
-h1. Get to know vmchecker
-
-Login to în {so,so2,pa}@elf.cs.pub.ro
-You'll find a directory named @vmchecker-storer@
-
-Structure:
-
-h1. Grading
