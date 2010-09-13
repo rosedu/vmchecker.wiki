@@ -56,15 +56,17 @@ h2. Testing
 * Estimated hours left: *<tt>20h</tt>*
 * Estimated day of finish: *31 July*
 * Breakdown of task
-** provide a testing plan
-** check unittests & help developers improve coverage
+** <tt>&nbsp;5h</tt> provide a testing plan
+** <tt>&nbsp;5h</tt> check unittests & help developers improve coverage
 
-h2. Storer
+h2. New storing scheme
 
 * Done: *0%*
 * Who: Alexandru
-* Estimated hours left: *<tt>20h</tt>*
+* Estimated hours left: *<tt>10h</tt>*
 * Estimated day of finish: *12 July*
 * Breakdown of task
 ** <tt>&nbsp;5h</tt> design a new scheme scheme to work with the repository
 ** <tt>&nbsp;5h</tt> implement the new scheme
+
+h3. Description
