@@ -1,13 +1,13 @@
 <pre><code>
 -- vim: set filetype=sql: --
 
-CREATE TABLE courses {
+CREATE TABLE courses (
     cid INT NOT NULL AUTO_INCREMENT,
     name VARCHAR NOT NULL,
 
     PRIMARY KEY (cid),
     UNIQUE (name)
-}
+);
 
 CREATE TABLE assignments (
     aid INT NOT NULL AUTO_INCREMENT,
@@ -22,14 +22,14 @@ CREATE TABLE assignments (
     PRIMARY KEY (aid),
     FOREIGN KEY (cid) REFERENCES courses(cid),
     UNIQUE (name, cid)
-)
+);
 
 -- no penalty occurs during holidays
 -- XXX per course?
 CREATE TABLE holidays (
     start DATE NOT NULL,
     end DATE NOT NULL
-)
+);
 
 -- The email & twitter fields will be used to inform the
 -- user when the submission was evaluated.
@@ -40,7 +40,7 @@ CREATE TABLE users (
 
     PRIMARY KEY (uid),
     UNIQUE (username)
-)
+);
 
 -- Teachers can assign assistants to the course
 CREATE TABLE teachers {
@@ -71,7 +71,7 @@ CREATE TABLE submissions (
     FOREIGN KEY (aid) REFERENCES assistants(aid),
     FOREIGN KEY (uid) REFERENCES users(uid),
     PRIMARY KEY (sid)
-)
+);
 
 CREATE TABLE comments (
     cid INT NOT NULL AUTO_INCREMENT,
@@ -86,5 +86,5 @@ CREATE TABLE comments (
     FOREIGN KEY (cid) REFERENCES courses(aid),
     FOREIGN KEY (aid) REFERENCES assistants(aid),
     FOREIGN KEY (uid) REFERENCES users(uid)
-)
+);
 </pre></code>
