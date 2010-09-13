@@ -4,79 +4,34 @@ Eliminat @$VMCHECKER_ROOT@ si mutat in .vmcheckerrc impreuna cu celelalte
 configuratii (inclusiv pentru scripturile locale).
 probabil ca aici va trebui regandit modul de configurare. sugestie:
 
-[course]
-
-[homework default]
-...
-
-[homework 1-minishell-linux]
-...
-
-
-# h3. unificat interfata pentru updatedb si resubmit (brtzsnr)
-
-
+{{{[course]
+[homework default] ...
+[homework 1-minishell-linux] ...
+}}}
+# <b>unificat interfata pentru updatedb si resubmit (brtzsnr)</b>
 # <b>interfata grafica</b>
-
-
 # <b>rescrierea executorului in python, si spargerea lui astfel incat sa avem un executor/masina</b>
-
-
 # <b>commander pluginabil</b>
-
-
 # <b>paralelizare queue_manager (sa se poata rula doua masini virtuale in acelasi timp)</b>
-
-
-# <b>locking pentru queue_manager (am avut probleme cu queue managerul</b>
-care se rula de doua ori)
-
-
+# <b>locking pentru queue_manager (am avut probleme cu queue managerul</b> care se rula de doua ori)
 # <b>timeout configurabil si la nivel de cpu (nu real time cum e acum)</b>
-
-
-# <b>eliminare taskuri vechi din coada (gen, daca BS trimite aceeasi</b>
-tema de 5 ori, doar ultima sa fie reevaluata)
-
-
+# <b>eliminare taskuri vechi din coada (gen, daca BS trimite aceeasi</b> tema de 5 ori, doar ultima sa fie reevaluata)
 # <b>calcularea penalizarii la afisarea notei</b>
-
-
 # <b>Suport pentru o listă de intervale în care nu se calculează deadline-urile</b>
-
-
 # <b>libvirt based executor</b>
-
-libvirt supports:
-* The Xen hypervisor on Linux and Solaris hosts.
-* The QEMU emulator
-* The KVM Linux hypervisor
-* The LXC Linux container system
-* The OpenVZ Linux container system
-* The User Mode Linux paravirtualized kernel
-* Storage on IDE/SCSI/USB disks, FibreChannel, LVM, iSCSI, NFS and
-filesystems
-
+#*libvirt supports:
+#** The Xen hypervisor on Linux and Solaris hosts.
+#** The QEMU emulator
+#** The KVM Linux hypervisor
+#** The LXC Linux container system
+#** The OpenVZ Linux container system
+#** The User Mode Linux paravirtualized kernel
+#** Storage on IDE/SCSI/USB disks, FibreChannel, LVM, iSCSI, NFS and filesystems
 # <b> vmexecutor în python (redenumit la vmware_executor pentru că o să avem și libvirt_executor ș.a.)</b>
-
-
 # <b> apel de metode din module, nu exec cum e acum</b>
-
-
 # <b>buton de resubmit pentru studenți cu limitare configurabilă (max gen 3 resubmituri pentru o aceeași temă)</b>
-
 # <b>vmchecker_status implementat similar cu queue_manager: cu inotify pus pe evenimente de apariție de fișiere și dispariție. Pentru a avea o ordine în evaluare.</b>
-
-
-# <b>bash_completion pentru resubmit.py -a (caută toate temele) -u (caută toți utilizatorii care au trimis tema de la -a, dacă asta e</b>
-specificată).
-
-
+# <b>bash_completion pentru resubmit.py -a (caută toate temele) -u (caută toți utilizatorii care au trimis tema de la -a, dacă asta e</b> specificată).
 # <b>posibilitatea de a adăuga teme din interfața web, de a modifica deadline-uri, etc. </b>
-
-
 # <b>posibilitatea de a edita fișierul de note din interfața web, având la dispoziție sursele din archive/ și fișierele rezultat din results/</b>
-
-
-# <b>scăderea automată a întârzierii la afișare, pe baza datelor din nota, dacă corectorul nu dorește scăderea pentru că a fost o</b>
-întârziere mică va pune un  +0.25 eliminare depunctare pentru câteva milisecunde.
+# <b>scăderea automată a întârzierii la afișare, pe baza datelor din nota, dacă corectorul nu dorește scăderea pentru că a fost o</b> întârziere mică va pune un  +0.25 eliminare depunctare pentru câteva milisecunde.
