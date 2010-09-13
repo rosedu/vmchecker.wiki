@@ -9,7 +9,7 @@ h3. "Sesiunea de Comunicări Științifice Studențești":http://cs.pub.ro/~scs/
 
 h5. Wed May 27 2009
 
-"vmchecker":http://github.com/vmchecker/vmchecker/tree/master received the first prize at "Sesiunea de Comunicări Științifice Studențești":http://cs.pub.ro/~scs/ (Student's Workshop). The results can be checked "here": http://cs.pub.ro/~scs/doc/Rezultate_2009.pdf. The "presentation slides":http://cloud.github.com/downloads/vmchecker/vmchecker/vmchecker-slides.pdf can be downloaded from the "Downloads":http://github.com/vmchecker/vmchecker/downloads page.
+"vmchecker":http://github.com/vmchecker/vmchecker/tree/master received the first prize at "Sesiunea de Comunicări Științifice Studențești":http://cs.pub.ro/~scs/ (Student's Workshop). The results can be checked "here":http://cs.pub.ro/~scs/doc/Rezultate_2009.pdf. The "presentation slides":http://cloud.github.com/downloads/vmchecker/vmchecker/vmchecker-slides.pdf can be downloaded from the "Downloads":http://github.com/vmchecker/vmchecker/downloads page.
 
 ---- 
 h3. "stagiipebune":http://www.stagiipebune.ro announcement (in Romanian)
