@@ -1,0 +1,82 @@
+h3. .vmcheckerc (luciang)
+
+Eliminat @$VMCHECKER_ROOT@ si mutat in .vmcheckerrc impreuna cu celelalte
+configuratii (inclusiv pentru scripturile locale).
+probabil ca aici va trebui regandit modul de configurare. sugestie:
+
+[course]
+
+[homework default]
+...
+
+[homework 1-minishell-linux]
+...
+
+
+# h3. unificat interfata pentru updatedb si resubmit (brtzsnr)
+
+
+h3. interfata grafica
+
+
+h3. rescrierea executorului in python, si spargerea lui astfel incat sa avem un executor/masina
+
+
+h3. commander pluginabil
+
+
+h3. paralelizare queue_manager (sa se poata rula doua masini virtuale in acelasi timp)
+
+
+h3. locking pentru queue_manager (am avut probleme cu queue managerul
+care se rula de doua ori)
+
+
+h3. timeout configurabil si la nivel de cpu (nu real time cum e acum)
+
+
+h3. eliminare taskuri vechi din coada (gen, daca BS trimite aceeasi
+tema de 5 ori, doar ultima sa fie reevaluata)
+
+
+h3. calcularea penalizarii la afisarea notei
+
+
+h3. Suport pentru o listă de intervale în care nu se calculează deadline-urile
+
+
+h3. libvirt based executor
+
+libvirt supports:
+* The Xen hypervisor on Linux and Solaris hosts.
+* The QEMU emulator
+* The KVM Linux hypervisor
+* The LXC Linux container system
+* The OpenVZ Linux container system
+* The User Mode Linux paravirtualized kernel
+* Storage on IDE/SCSI/USB disks, FibreChannel, LVM, iSCSI, NFS and
+filesystems
+
+h3.  vmexecutor în python (redenumit la vmware_executor pentru că o să avem și libvirt_executor ș.a.)
+
+
+h3.  apel de metode din module, nu exec cum e acum
+
+
+h3. buton de resubmit pentru studenți cu limitare configurabilă (max gen 3 resubmituri pentru o aceeași temă)
+
+h3. vmchecker_status implementat similar cu queue_manager: cu inotify pus pe evenimente de apariție de fișiere și dispariție. Pentru a avea o ordine în evaluare.
+
+
+h3. bash_completion pentru resubmit.py -a (caută toate temele) -u (caută toți utilizatorii care au trimis tema de la -a, dacă asta e
+specificată).
+
+
+h3. posibilitatea de a adăuga teme din interfața web, de a modifica deadline-uri, etc. 
+
+
+h3. posibilitatea de a edita fișierul de note din interfața web, având la dispoziție sursele din archive/ și fișierele rezultat din results/
+
+
+h3. scăderea automată a întârzierii la afișare, pe baza datelor din nota, dacă corectorul nu dorește scăderea pentru că a fost o
+întârziere mică va pune un  +0.25 eliminare depunctare pentru câteva milisecunde.
