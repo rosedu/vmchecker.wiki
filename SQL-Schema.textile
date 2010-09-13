@@ -7,9 +7,15 @@ CREATE TABLE assignments (
     PRIMARY KEY (aid)
 )
 
+-- The email & twitter fields are used to send
+-- confirmations when the submission was evaluated.
+
 CREATE TABLE users (
     uid INT NOT NULL,
-    name VARCHAR NOT NULL UNIQUE,
+    username VARCHAR NOT NULL UNIQUE,   -- from LDAP
+    fullname VARCHAR,                   -- from LDAP/profile
+    email VARCHAR,                      -- from LDAP/profile
+    twitter VARCHAR,                    -- from profile
     PRIMARY KEY (uid)
 )
 
