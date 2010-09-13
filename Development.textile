@@ -18,7 +18,7 @@ h3. How to submit your first homework (from CLI)
 $ git remote add brtzsnr git://github.com/brtzsnr/vmchecker.git
 $ git pull brtzsnr master
 </code></pre>
-# Copy $examples/.vmcheckerrc$ to $&sim;:/.vmcheckerrc$ and edit the root & the repository paths
+# Copy $examples/.vmcheckerrc$ to $&sim;/.vmcheckerrc$ and edit the root & the repository paths
 <pre><code>
 $ cp examples/.vmcheckerrc ~/.vmcheckerrc
 </code></pre>
