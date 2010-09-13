@@ -44,8 +44,8 @@ Initialized empty Git repository in /home/voodoo/src/vmchecker/aaa/.git/
 # Now resubmit your homework<pre><code>
 $ bin/resubmit.py --help
 $ bin/resubmit.py --all
-$ bin/resubmit.py -u Alexandru\ Moșoi            # resubmits all Alexandru's homeworks
-$ bin/resubmit.py -a 1-minishell-linux           # resubmits all 1-minishell-linux submissions
+$ bin/resubmit.py -u Alexandru\ Moșoi      # resubmits all Alexandru's homeworks
+$ bin/resubmit.py -a 1-minishell-linux     # resubmits all 1-minishell-linux submissions
 </code></pre>
 
 
