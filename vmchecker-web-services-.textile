@@ -66,8 +66,8 @@ h3. uploadAssignment
 * <b>archiveFile</b> 
 
 +Result+: 
-* <b>status</b> 
-* <b>dumpLog</b>
+* <b>status</b>: a boolean value 
+* <b>dumpLog</b>: a text log with additional information 
 
 h3. getResults 
 
