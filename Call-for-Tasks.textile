@@ -16,15 +16,7 @@ Coordinator: brtzsnr
 h3. timeout configurabil si la nivel de cpu (nu real time cum e acum)
 
 Coordinator: brtzsnr
-h3. eliminare taskuri vechi din coada (gen, daca BS trimite aceeasi tema de 5 ori, doar ultima sa fie reevaluata)
 
-Coordinator: brtzsnr
-h3. calcularea penalizarii la afisarea notei
-
-Coordinator: brtzsnr
-h3. Suport pentru o listă de intervale în care nu se calculează deadline-urile
-
-Coordinator: brtzsnr
 h3. libvirt based executor
 
 Coordinator: luciang
@@ -44,21 +36,14 @@ Coordinator: luciang
 h3.  apel de metode din module, nu exec cum e acum
 
 Coordinator: luciang
-h3. buton de resubmit pentru studenți cu limitare configurabilă (max gen 3 resubmituri pentru o aceeași temă)
 
-Coordinator: luciang
 h3. vmchecker_status implementat similar cu queue_manager: cu inotify pus pe evenimente de apariție de fișiere și dispariție. Pentru a avea o ordine în evaluare.
 
 Coordinator: luciang
-h3. bash_completion pentru resubmit.py -a (caută toate temele) -u (caută toți utilizatorii care au trimis tema de la -a, dacă asta e specificată).
 
-Coordinator: luciang
 h3. posibilitatea de a adăuga teme din interfața web, de a modifica deadline-uri, etc. 
 
 Coordinator: luciang
 h3. posibilitatea de a edita fișierul de note din interfața web, având la dispoziție sursele din archive/ și fișierele rezultat din results/
-
-Coordinator: luciang
-h3. scăderea automată a întârzierii la afișare, pe baza datelor din nota, dacă corectorul nu dorește scăderea pentru că a fost o întârziere mică va pune un  +0.25 eliminare depunctare pentru câteva milisecunde.
 
 Coordinator: luciang
