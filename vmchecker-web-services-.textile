@@ -4,7 +4,7 @@ The following services will be available:
 
 h2. Authentication process
 
-Authentication will be implemented by using session variables (in php) or Cookie variables in Python, and the exchange of the session id will be performed transparently to the UI application, by using standard headers. So any other call made later to the services won't need data like username, since all request will be associated with an unique user, and any data about him can be deducted on the server counterpart. 
+Authentication will be implemented by using session variables (either in php or python), and the session id exchanging will be performed transparently to the UI application, by using standard headers. So any other call made later to the services won't need data like username, since all request will be associated with an unique user, and any data about him can be deducted on the server counterpart. 
 Using session variables taints a little the REST service-oriented architecture, but for now it should be fine. 
 
 h3. authenticate
@@ -19,16 +19,6 @@ h3. authenticate
 * <b>status</b>: boolean indicating that authentication process failed or not 
 * <b>username</b>: recorded username - it can be different from the sent credential and it will be used for display in the right corner of the header
 * <b>info</b>: useful for changing reasons of failure
-
-h3. checkAuthentication 
-
-This will just check if the session variable is associated with a certain user. 
-
-+Method+: *GET*
-
-+Parameters+: *None*
-
-+Result+: an AuthenticationResponse object, with the same fields from the latter service.
 
 h3. logout
 
@@ -89,3 +79,11 @@ h3. getResults
 
 +Result+: 
 * <b>resultLog</b>: this is the dump that illustrates the actual status of the submission or the results. For now it will not be interpreted at all. 
+
+
+h2. Error handling and reporting 
+
+Any error/exception that occurs during the execution of a remote procedure call should end in a special error message encoded also in JSON, with the following fields: 
+* <b>errorType</b>: the type of the error, which is a numeric value. For example: ERR_AUTH = 1, ERR_EXCEPTION = 2, ERR_OTHER = 3. These types must be defined consistent in both server side and client side components. 
+* <b>errorMessage</b>: the title of the error/exception, which must be short and suggestive 
+* <b>errorTrace</b>: this field is strongly related with exceptions, but not restricted to these. It should contain all the stack trace dump for an exception which will ease tracing and fixing problems in vmchecker. 
