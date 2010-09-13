@@ -7,8 +7,8 @@ CREATE TABLE assignments (
     PRIMARY KEY (aid)
 )
 
--- The email & twitter fields are used to send
--- confirmations when the submission was evaluated.
+-- The email & twitter fields will be used to inform
+-- users when the submission was evaluated.
 
 CREATE TABLE users (
     uid INT NOT NULL,
