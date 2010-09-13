@@ -7,7 +7,7 @@ h2. Authentication process
 Authentication will be implemented by using session variables (either in php or python), and the session id exchanging will be performed transparently to the UI application, by using standard headers. So any other call made later to the services won't need data like username, since all request will be associated with an unique user, and any data about him can be deducted on the server counterpart. 
 Using session variables taints a little the REST service-oriented architecture, but for now it should be fine. 
 
-h3. authenticate
+h3. login
 
 +Method+: *POST*
 
