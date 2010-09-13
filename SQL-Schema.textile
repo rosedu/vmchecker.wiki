@@ -25,7 +25,7 @@ CREATE TABLE submissions (
 
 CREATE TABLE comments (
     cid INT NOT NULL,
-    sid INT NOT NULL,
+    sid INT NOT NULL,                   -- submission id
     filename VARCHAR,                   -- if NULL, @submission
     line INT,                           -- if NULL, @file
     comment VARCHAR,                    -- comment
