@@ -14,7 +14,7 @@ h3. How to submit your first homework (from CLI)
 # First integrate last changes from Alexandru (%{color:red}TODO%: remove this when changes go into the main repository) <pre><code>$ git remote add brtzsnr git://github.com/brtzsnr/vmchecker.git
 $ git pull brtzsnr master
 </code></pre>
-# Copy @examples/.vmcheckerrc@ to @/.vmcheckerrc@ and edit the root & the repository paths<pre><code>$ cp examples/.vmcheckerrc ~/.vmcheckerrc
+# Copy @examples/.vmcheckerrc@ to @~/.vmcheckerrc@ and edit the root & the repository paths<pre><code>$ cp examples/.vmcheckerrc ~/.vmcheckerrc
 </code></pre>
 # Create the initial repository. For example if your root path is @/src/vmchecker/brtzsnr@ and your repository path is @../repo@ then your absolute repository path is @/src/vmchecker/repo@. Create a git repository inside your vmchecker repository:<pre><code>$ mkdir -p /src/vmchecker/repo
 $ cd ~/src/vmchecker/repo
