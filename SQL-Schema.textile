@@ -8,8 +8,8 @@ CREATE TABLE assignments (
     PRIMARY KEY (aid)
 )
 
--- no penalty occurs during holydays
-CREATE TABLE holydays (
+-- no penalty occurs during holidays
+CREATE TABLE holidays (
     start DATE NOT NULL,
     end DATE NOT NULL
 )
