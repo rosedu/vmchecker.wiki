@@ -1,3 +1,4 @@
 Technologies to look into:
 * "Pygments":http://pygments.org/
 * "Django":http://www.djangoproject.com/
+* "Google Web Toolkit":http://code.google.com/webtoolkit/
