@@ -68,9 +68,9 @@ CREATE TABLE submissions (
     upload DATE,                        -- when was it uploaded
     grade REAL,                         -- grade to be displayed, normally 
 
+    PRIMARY KEY (sid),
     FOREIGN KEY (aid) REFERENCES assistants(aid),
-    FOREIGN KEY (uid) REFERENCES users(uid),
-    PRIMARY KEY (sid)
+    FOREIGN KEY (uid) REFERENCES users(uid)
 );
 
 CREATE TABLE comments (
