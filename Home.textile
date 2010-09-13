@@ -1,1 +1,17 @@
 Welcome to the vmchecker wiki!
+
+Join the mailing list "vmchecker-dev@lists.rosedu.org":mailto:vmchecker-dev@lists.rosedu.org by visiting the "mailman page":http://lists.rosedu.org/cgi-bin/mailman/listinfo/vmchecker-dev.
+
+The news:
+----
+"stagiipebune":http://www.stagiipebune.ro announcement (in Romanian):
+
+"vmchecker":http://github.com/vmchecker/vmchecker/tree/master este o aplicație folosită pentru corectarea temelor de casă folosit cu succes la cursul de Compilatoare (anul 4, C3), Sisteme de Operare (anul 3) și Sisteme de Operare 2 (anul 4, C3). vmchecker
+este activ dezvoltat și ne propunem să adăugăm noi caracteristici incluzând o interfață grafică îmbunătățită și integrată cu learningcenter pentru a facilita adopția acestuia și la alte cursuri.
+
+Prin intermediul "stagiipebune.ro":http://www.stagiipebune.ro/stagii.html&id=504&category=43&city=Bucuresti anul acesta doi dintre voi își
+pot face practica de vara cu noi. Așteptăm CV-urile voastre.
+
+Căutați-ne pe "lista":mailto:vmchecker-dev@lists.roedu.org noastră de discuții pentru mai multe detalii.
+
+Echipa vmchecker
