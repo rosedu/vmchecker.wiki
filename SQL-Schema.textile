@@ -9,9 +9,9 @@ CREATE TABLE assignments (
 )
 
 -- no penalty occurs during holydays
-CREAT TABLE holydays (
+CREATE TABLE holydays (
     start DATE NOT NULL,
-    end DATE NOTE NULL
+    end DATE NOT NULL
 )
 
 -- The email & twitter fields will be used to inform the
