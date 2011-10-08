@@ -15,6 +15,18 @@
 # Create ssh key to connect to tester machine (e.g. sanctuary.cs.pub.ro)
     pc@elf:~/vmchecker-storer$ ssh-keygen -f ~/.ssh/id_rsa-vmchecker -N '' # creates a key with no password
 
+# Add ssh-key to so@sanctuary.cs.pub.ro (or your designated tester machine)
+    $ ssh so@sanctuary.cs.pub.ro
+    so@sanctuary:~$ emacs .ssh/authorized_keys
+
+# Test connection and also save the fingerprint to .ssh/known_hosts
+    pc@elf:~$ ssh -i .ssh/id_rsa-vmchecker so@sanctuary.cs.pub.ro
+    The authenticity of host 'sanctuary.cs.pub.ro (141.85.227.120)' can't be established.
+    RSA key fingerprint is 8a:0a:51:86:46:85:17:85:b6:84:3d:e1:b5:68:45:01.
+    Are you sure you want to continue connecting (yes/no)? yes
+
+# Make private key readable by www-data (grants www-data read access to the file)
+    pc@elf:~/.ssh$ setfacl -m u:www-data:r id_rsa-vmchecker
 
 # Edit vmchecker config file
     pc@elf:~/vmchecker-storer$ emacs config
