@@ -76,7 +76,7 @@
   * HostCommand=
 
 # Add new course to global list
-$ ssh root@elf.cs.pub.ro
-elf:~# emacs /etc/vmchecker/config.list
+    $ ssh root@elf.cs.pub.ro
+    elf:~# emacs /etc/vmchecker/config.list
     Add this to the file:
     PC:/home/pc/vmchecker-storer/config
