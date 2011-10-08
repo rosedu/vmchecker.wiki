@@ -91,6 +91,9 @@
   * KernelMessages=
   * HostCommand=
 
+# Add tests to vmchecker-storer/tests/cod-prima-tema.zip and vmchecker-storer/tests/cod-tema-2.zip
+
+
 # Add new course to global list
     $ ssh root@elf.cs.pub.ro
     elf:~# emacs /etc/vmchecker/config.list
