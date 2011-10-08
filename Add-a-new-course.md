@@ -25,4 +25,9 @@
   * Username = pc
   * SSHId = /home/pc/.ssh/id_rsa-vmchecker
   * KnownHostsFile = /home/pc/.ssh/known_hosts
-1. [testr
+1. [tester sanctuary]
+  * VmType = VmwareNodatastore
+  * Hostname = sanctuary.cs.pub.ro
+  * Username = so
+  * QueuePath = vmchecker/2011/queue
+
