@@ -25,6 +25,10 @@
     RSA key fingerprint is 8a:0a:51:86:46:85:17:85:b6:84:3d:e1:b5:68:45:01.
     Are you sure you want to continue connecting (yes/no)? yes
 
+# Add so@sanctuary.cs.pub.ro's public key in pc@elf.cs.pub.ro's authorized_keys
+    pc@elf:~$ emacs .ssh/authorized_keys
+    # paste-in so@sanctuary.cs.pub.ro's password
+
 # Make private key readable by www-data (grants www-data read access to the file)
     pc@elf:~/.ssh$ setfacl -m u:www-data:r id_rsa-vmchecker
 
