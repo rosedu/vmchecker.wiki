@@ -12,6 +12,17 @@
     pc@elf:~$ cd vmchecker-storer/
     pc@elf:~/vmchecker-storer$ vmchecker-init-course storer 
 
+# Create ssh key to connect to tester machine (e.g. sanctuary.cs.pub.ro)
+    pc@elf:~/vmchecker-storer$ ssh-keygen -f ~/.ssh/id_rsa-vmchecker -N '' # creates a key with no password
+
+
 # Edit vmchecker config file
     pc@elf:~/vmchecker-storer$ emacs config
-
+1. CourseName = Programarea calculatoarelor
+1. Update holiday start/finish and upload active/inactive date ranges
+1. [storer]
+  * Hostname = elf.cs.pub.ro
+  * Username = pc
+  * SSHId = /home/pc/.ssh/id_rsa-vmchecker
+  * KnownHostsFile = /home/pc/.ssh/known_hosts
+1. [testr
