@@ -20,6 +20,7 @@
     pc@elf:~/vmchecker-storer$ emacs config
 1. CourseName = Programarea calculatoarelor
 1. Update holiday start/finish and upload active/inactive date ranges
+1. Update penalty weights/timeout/etc.
 1. [storer]
   * Hostname = elf.cs.pub.ro
   * Username = pc
@@ -73,3 +74,9 @@
   * RunScript=so-win_vmchecker_run.sh
   * KernelMessages=
   * HostCommand=
+
+# Add new course to global list
+$ ssh root@elf.cs.pub.ro
+elf:~# emacs /etc/vmchecker/config.list
+    Add this to the file:
+    PC:/home/pc/vmchecker-storer/config
