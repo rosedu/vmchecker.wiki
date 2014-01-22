@@ -1,4 +1,4 @@
-also see "Issues":http://github.com/vmchecker/vmchecker/issues
+also see "Issues":https://github.com/rosedu/vmchecker/issues
 
 
 h3. interfata grafica
