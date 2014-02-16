@@ -37,26 +37,76 @@ The `bin` folder must also reside on the tester machine, where `vmchecker-queue-
 
 The [vmchecker WebUI](https://vmchecker.cs.pub.ro/ui/) authentication is achieved through the university LDAP server. If the user isn't on the LDAP server, then the user is searched in a plain text file, where the user names and the passwords are saved.
 
-### Uploading an Assignment File
+### Configuring a New Class User on Tester System
 
-In order to upload an assignment a user must log in the WebUI, browse for the assignment archive and click submit.
+In order to add a new class on vmchecker, you need to add a corresponding user on the tester system and configure vmchecker for that user. You may then configure assignments, request students to submit assignments and then grade assignments.
 
-On the click of the submit button a new directory is created in the course name with the user name and the assignment archive, if it does not exist. 
+We'll use `pc` (for "Programarea Calculatoarelor") as the username to describe the steps to follow. The steps are show below. We assume the tester system is `elf.cs.pub.ro`.
 
-#### Resubmitting an Assignment from CLI
+1. First you'll need to create the actual user:
+ ```
+    $ ssh root@elf.cs.pub.ro
+    elf:~# adduser pc # don't set a password; use ssh keys
+    elf:~# su - pc
+    pc@elf:~$ ssh pc@localhost # creates .ssh directory with default permissions
+    pc@elf:~$ emacs .ssh/authorized_keys # put your id_rsa.pub key here and log-out
+ ```
 
-It may happen that due to an error on the tester system side, an assignment needs to be resubmitted; to preserver timestamp and other. You may use the `submit.py` script for this, while located in the class folder. A sample run is:
+2. Create and initialize the vmchecker class folder:
+ ```
+    $ ssh pc@elf.cs.pub.ro
+    pc@elf:~$ mkdir vmchecker-storer
+    pc@elf:~$ cd vmchecker-storer/
+    pc@elf:~/vmchecker-storer$ vmchecker-init-course storer 
+ ```
 
-    ./bin/submit.py 1-minishell-linux Alexandru\ Moșoi path_to_some_archive.zip
+3. Create ssh key to connect to tester system:
+ ```
+    pc@elf:~/vmchecker-storer$ ssh-keygen -f ~/.ssh/id_rsa-vmchecker -N '' # creates a key with no password
+ ```
 
-### Adding a New Class 
+4. Add the SSH key to the corresponding user on the tester system (we'll assume it is calleed `checker.cs.pub.ro`; you will use whatever you have configured):
+ ```
+    youraccount@yourhostname:~$ ssh pc@checker.cs.pub.ro
+    pc@sanctuary:~$ emacs .ssh/authorized_keys
+ ```
 
-    ├── vmchecker
-    │   ├── acl.config
-    │   ├── config.list
-    │   └── ldap.config
+5. Test connection and also save the fingerprint to `.ssh/known_hosts`:
+ ```
+    pc@elf:~$ ssh -i .ssh/id_rsa-vmchecker pc@checker.cs.pub.ro
+    The authenticity of host 'checker.cs.pub.ro (141.85.227.120)' can't be established.
+    RSA key fingerprint is 8a:0a:51:86:46:85:17:85:b6:84:3d:e1:b5:68:45:01.
+    Are you sure you want to continue connecting (yes/no)? yes
+ ```
 
-In order to add a new class, a user must add the course in the `config.list` file, such as `/home/so/vmchecker-storer/config` or `/home/uso/vmchecker-storer/config`. The user must also complete the config file for the course, such as [this one](https://github.com/vmchecker/vmchecker/blob/master/vmchecker/examples/config-template).
+6. Add pc@checker.cs.pub.ro's public key in the `~.ssh/authorized_keys` file:
+ ```
+    pc@elf:~$ emacs .ssh/authorized_keys
+    
+    # paste-in pc@checker.cs.pub.ro's password
+ ```
+
+7. Make private key readable by `www-data` (grants `www-data` read access to the file):
+ ```
+    pc@elf:~/.ssh$ setfacl -m u:www-data:r id_rsa-vmchecker
+ ```
+
+8. Edit vmchecker config file:
+ ```
+    pc@elf:~/vmchecker-storer$ emacs config
+ ```
+
+ You'll find a sample config file [in the repository](https://github.com/rosedu/vmchecker/blob/master/vmchecker/examples/config-template).
+
+9. Add tests to `vmchecker-storer/tests/<asg-name>.zip` files. `<asg-name>` is the name of each assignment as specified in the `config` file.
+
+10. Add new class to global list:
+ ```
+    $ ssh root@elf.cs.pub.ro
+    elf:~# emacs /etc/vmchecker/config.list
+    Add this to the file:
+    PC:/home/pc/vmchecker-storer/config
+ ```
 
 ### Class Folder
 
@@ -99,3 +149,15 @@ The `results/` folder is created after the homework is sent back from the tester
 * `grade.vmr`: contains the grades given by the teacher
 * `run-stdout.vmr`: contains the results of the automatic tests.
 * `build-stdout.vmr`: contains the results of the build.
+
+### Uploading an Assignment File
+
+In order to upload an assignment a user must log in the WebUI, browse for the assignment archive and click submit.
+
+On the click of the submit button a new directory is created in the course name with the user name and the assignment archive, if it does not exist.
+
+#### Resubmitting an Assignment from CLI
+
+It may happen that due to an error on the tester system side, an assignment needs to be resubmitted; to preserver timestamp and other. You may use the `submit.py` script for this, while located in the class folder. A sample run is:
+
+    ./bin/submit.py 1-minishell-linux Alexandru\ Moșoi path_to_some_archive.zip
