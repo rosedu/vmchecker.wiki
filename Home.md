@@ -43,6 +43,12 @@ In order to upload an assignment a user must log in the WebUI, browse for the as
 
 On the click of the submit button a new directory is created in the course name with the user name and the assignment archive, if it does not exist. 
 
+#### Resubmitting an Assignment from CLI
+
+It may happen that due to an error on the tester system side, an assignment needs to be resubmitted; to preserver timestamp and other. You may use the `submit.py` script for this, while located in the class folder. A sample run is:
+
+    ./bin/submit.py 1-minishell-linux Alexandru\ Moșoi path_to_some_archive.zip
+
 ### Adding a New Class 
 
     ├── vmchecker
