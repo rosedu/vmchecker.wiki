@@ -2,7 +2,13 @@
    * A storer system: where assignments are uploaded, stored, submitted for testing and graded by teachers.
    * A tester system: where assignments are tested/checked using a virtual machine infrastructure.
 
-We welcome contributors. If you know a bit of Python and/or JavaScript and a bit on virtualization, please join the [mailing list](mailto:vmchecker-dev@lists.rosedu.org) by visiting the [mailman page](http://lists.rosedu.org/cgi-bin/mailman/listinfo/vmchecker-dev).
+## Contributing to vmchecker
+
+We welcome contributors. If you know a bit of Python and/or JavaScript and a bit on virtualization, please join the [mailing list](mailto:vmchecker-dev@lists.rosedu.org) by visiting the [mailman page](http://lists.rosedu.org/cgi-bin/mailman/listinfo/vmchecker-dev) for discussion on vmchecker.
+
+To make contributions [fork](http://github.com/guides/fork-a-project-and-submit-your-modifications) the [vmchecker repository on GitHub](https://github.com/rosedu/vmchecker/).
+
+Make your changes and check Python source code using [pylint](http://www.logilab.org/857) then push your code. You may request code review on the mailing list or [create a pull request](https://help.github.com/articles/using-pull-requests). Wait for your code to be pulled into the main repository and a thanks message from the maintainers. Grab yourself a beer or a cup of coffee and celebrate.
 
 ## Behind the Scenes
 
