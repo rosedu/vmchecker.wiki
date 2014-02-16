@@ -1,6 +1,6 @@
 In order to experiment with a vmchecker environment without going through the hassle of setting up your own, you can download a vmware machine with vmchecker preinstalled.
 
-[Download](cspay.rosedu.org/~vmchecker/vmchecker-box.zip) 2Gb
+[Download](http://cspay.rosedu.org/~vmchecker/vmchecker-box.zip) 2Gb
 
 User and password for the OS:
 ```
