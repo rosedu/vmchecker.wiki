@@ -1,13 +1,4 @@
-h3. Download the sources
 
-# Join our mailing list: @vmchecker-dev@rosedu.org@. You'll need to "register":http://lists.rosedu.org/cgi-bin/mailman/admin/vmchecker-dev first.
-# "Fork":http://github.com/guides/fork-a-project-and-submit-your-modifications your code
-#* fork "vmchecker":http://github.com/vmchecker/network on github.
-# Download the sources (replace brtzsnr with your github username)<pre><code>$ git clone git@github.com:brtzsnr/vmchecker.git
-</code></pre>
-# Make your changes.
-#* Verify python sources using "pylint":http://www.logilab.org/857
-#* Request code review on the mailing list. Wait for your code to be pulled into the main repository.
 
 h3. How to submit your first homework (from CLI)
 
