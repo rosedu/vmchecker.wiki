@@ -1,5 +1,3 @@
-# Enhanced user Stories for vmchecker User Interface
-
 Enhanced user stories would be grouped by concepts used as sections below.
 
 _* - marks a mandatory field_.
