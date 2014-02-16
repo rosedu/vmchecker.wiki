@@ -1,5 +1,3 @@
-# Welcome to the vmchecker wiki!
-
 Join the [mailing list](mailto:vmchecker-dev@lists.rosedu.org) by visiting the [mailman page](http://lists.rosedu.org/cgi-bin/mailman/listinfo/vmchecker-dev).
 
 ## Requirements
