@@ -1,5 +1,3 @@
-# User Stories for vmchecker User Interface
-
 User stories would be grouped by concepts used as sections below.
 
 _* - marks a mandatory field_.
