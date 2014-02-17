@@ -10,6 +10,8 @@ To make contributions [fork](http://github.com/guides/fork-a-project-and-submit-
 
 Make your changes and check Python source code using [pylint](http://www.logilab.org/857) then push your code. You may request code review on the mailing list or [create a pull request](https://help.github.com/articles/using-pull-requests). Wait for your code to be pulled into the main repository and a thanks message from the maintainers. Grab yourself a beer or a cup of coffee and celebrate.
 
+**We recommend using our [virtual machine](https://github.com/rosedu/vmchecker/wiki/vmchecker-box-Virtual-Machine) in order to test your code before submitting a pull request.**
+
 ## Behind the Scenes
 
 ### vmchecker Folder Structure
