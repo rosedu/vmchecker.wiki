@@ -39,7 +39,7 @@ The `bin` folder must also reside on the tester machine, where `vmchecker-queue-
 
 The [vmchecker WebUI](https://vmchecker.cs.pub.ro/ui/) authentication is achieved through the university LDAP server. If the user isn't on the LDAP server, then the user is searched in a plain text file, where the user names and the passwords are saved.
 
-### Configuring a New Class User on Tester System
+### Configuring a New Class User on a Storer System
 
 In order to add a new class on vmchecker, you need to add a corresponding user on the tester system and configure vmchecker for that user. You may then configure assignments, request students to submit assignments and then grade assignments.
 
