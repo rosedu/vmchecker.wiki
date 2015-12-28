@@ -69,7 +69,7 @@ asm@checker:~/tester$ head config
 
 root = /home/asm/tester
 repository = /home/asm/vmchecker-storer/repo
-CourseName = Introducere in utilizarea calculatorului si limbaj de asamblare
+CourseName = Introducere in organizarea calculatoarelor si limbaje de asamblare
 [...]
 ```
 
