@@ -77,3 +77,71 @@ In the configuration above:
 * `root` is the path to the queue manager folder on the tester
 * `repository` is the path to the class folder on the storer
 * `CourseName` is the name of the class
+
+### Privileged Actions
+
+The following actions need to be handled by the privileged user (i.e. the user that configure vmchecker support on the tester system).
+
+The first thing is to mention support for the new class in vmchecker. You do that by adding a new entry in the `/etc/vmchecker/config.list` file. The file is simple: each line consists of the class identifier followed by a colon (`:`) and by the path to the queue manager configuration file. Below is a snippet of the file:
+
+```
+root@checker:~# cat /etc/vmchecker/config.list
+SO:/home/so/tester/config
+APD:/home/apd/tester/config
+AC:/home/ac/tester/config
+[...]
+```
+
+The you need to fire up the queue manager. We recommend you use [supervisord](http://supervisord.org/) for that. You install `supervisord` using:
+
+```
+# apt-get install supervisor
+```
+
+and you configure vmchecker support for queue managers in `/etc/supervisor/vmchecker.conf`. In the `vmchecker.conf` file you add entries for each queue manager (i.e. for each class) similar to the sample below:
+
+```
+root@checker:~# cat /etc/supervisor/conf.d/vmchecker.conf 
+[program:vmchecker-iocla]
+command=/usr/local/bin/vmchecker-queue-manager --course_id=IOCLA --stdin=/dev/null --stdout=/home/asm/tester/queue-manager.log --stderr=/home/asm/tester/queue-manager.log
+directory=/srv
+autostart=true
+autorestart=true
+startretries=3
+stderr_logfile=/dev/null
+stdout_logfile=/dev/null
+user=asm
+
+[program:vmchecker-so]
+command=/usr/local/bin/vmchecker-queue-manager --course_id=SO --stdin=/dev/null --stdout=/home/so/tester/queue-manager.log --stderr=/home/so/tester/queue-manager.log
+directory=/srv
+autostart=true
+autorestart=true
+startretries=3
+stderr_logfile=/dev/null
+stdout_logfile=/dev/null
+user=so
+[...]
+```
+
+This is how you configure the running of the queue manager and the redirection of standard output and standard error to the `queue-manager.log` file for each class account.
+
+After adding an entry you run the commands below to start and check the queue manager:
+
+```
+root@checker:~# supervisorctl reread
+vmchecker-uso: available
+
+root@checker:~# supervisorctl update
+vmchecker-uso: added process group
+
+root@checker:~# supervisorctl status
+vmchecker-iocla                  RUNNING    pid 21350, uptime 0:17:19
+vmchecker-so                     RUNNING    pid 21752, uptime 0:08:22
+vmchecker-so2                    RUNNING    pid 22035, uptime 0:02:26
+vmchecker-uso                    RUNNING    pid 22095, uptime 0:00:05
+```
+
+The output of the commands above is just sample output.
+
+Now you have the queue manager started for the current class. It will grab assignments received from the storer, store them in the `queue/` subfolder, fire up the executor and copy the results back to the folder.
