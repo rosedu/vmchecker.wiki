@@ -1,3 +1,5 @@
+# Adding a New Course
+
 It is currently recommended that each course gets its own user on the storer machine.
 
 ```
@@ -18,6 +20,7 @@ echo "NEWCOURSE:/home/new_course/vmchecker-storer/config" >> /etc/vmchecker/conf
 ```
 
 ## Creating a new storer at the start of a new school year
+
 ```
 mkdir vmchecker-storer-2099 # create a new folder
 cd vmchecker-storer-2099 # go into the folder
@@ -27,4 +30,5 @@ cd ..
 rm vmchecker-storer # in our usecase, vmchecker-storer is a symlink to vmchecker-storer-98
 ln -s vmchecker-storer-2099 vmchecker-storer # create a symlink to the new folder
 ```
-### Warning: simply copying the old storer folder will lead to loss of permissions, and among others it will make it impossible to save the results for each submission.
+
+**Warning**: simply copying the old storer folder will lead to loss of permissions, and among others it will make it impossible to save the results for each submission.
