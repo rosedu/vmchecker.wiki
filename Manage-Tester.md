@@ -35,3 +35,45 @@ In the folder listing, the `vm/` subfolder stores the `iocla-linux/` virtual mac
 * the `queue-manager.log` file stores logging messages output by the queue manager
 * the `tmpunzip/` subfolder is used for unpacking the current assignment
 * the `callback_sftp.log` file stores logging information from when results from an assignment are sent back to the storer system
+
+## Setting Up a New Class
+
+We assume you've already setup an Unix account for the storer system and for the tester system and you've made SSH public key-based authentication available, by following the instructions [here](https://github.com/rosedu/vmchecker/wiki#configuring-a-new-class-user-on-a-storer-system).
+
+### Non-Privileged Actions
+
+On the tester Unix account, create a folder for the virtual machines (we recommend naming it `vm/`) and copy and unpack the virtual machine(s) in that folder. **Important**: If using VMware these virtual machines need to have VMware Tools installed. You will then fire up `vmware` or ask the administrator for that to add a snapshot for the virtual machine. The path to the virtual machine is to be used in the virtual machine configuration section on the storer.
+
+In order to create the folder for the queue manager, you would use the `vmchecker-init-course` command as shown below.
+
+```
+user@checker:~$ mkdir tester
+user@checker:~$ cd tester/
+user@checker:~/tester$ vmchecker-init-course tester
+A new default vmchecker configuration file was written to /home/asm/tester/config. Update it before running any vmchecker code.
+INFO:vmchecker.initialise_course: -- tester init done setting up paths and db file.
+user@checker:~/tester$ ls -l
+total 16
+-rw-r--r-- 1 user user 7520 Dec 28 19:21 config
+drwxr-xr-x 2 user user 4096 Dec 28 19:21 queue
+drwxr-xr-x 2 user user 4096 Dec 28 19:21 tmpunzip
+```
+
+The `tester/` subfolder now stores the required files for running the queue manager.
+
+Before running the queue manager, we need to configure it by updating the `tester/config` file. In that file you need only update the first attributes; an example of configuring them is shown below:
+
+```
+asm@checker:~/tester$ head config
+[vmchecker]
+
+root = /home/asm/tester
+repository = /home/asm/vmchecker-storer/repo
+CourseName = Introducere in utilizara calculatorului si limbaj de asamblare
+[...]
+```
+
+In the configuration above:
+* `root` is the path to the queue manager folder on the tester
+* `repository` is the path to the class folder on the storer
+* `CourseName` is the name of the class
