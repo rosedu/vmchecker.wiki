@@ -145,3 +145,46 @@ vmchecker-uso                    RUNNING    pid 22095, uptime 0:00:05
 The output of the commands above is just sample output.
 
 Now you have the queue manager started for the current class. It will grab assignments received from the storer, store them in the `queue/` subfolder, fire up the executor and copy the results back to the folder.
+
+## Troubleshooting the Queue Manager
+
+In case of any problem when checking assignments, you will want to troubleshoot the queue manager. First thing is to see whether it is started. You do that by either using `ps` or `supervisorctl` (as administrator):
+
+```
+root@checker:~# ps -ef | grep IOCLA
+asm      21350 21104  0 12:00 ?        00:00:00 /usr/bin/python /usr/local/bin/vmchecker-queue-manager --course_id=IOCLA --stdin=/dev/null --stdout=/home/asm/tester/queue-manager.log --stderr=/home/asm/tester/queue-manager.log
+root     26620 26250  0 19:54 pts/1    00:00:00 grep IOCLA
+
+root@checker:~# supervisorctl status vmchecker-iocla 
+vmchecker-iocla                  RUNNING    pid 21350, uptime 7:53:58
+```
+
+In case the process is not started you need to start/restart it using the `supervisorctl` command (as administrator):
+
+```
+root@checker:~# supervisorctl start vmchecker-iocla 
+root@checker:~# supervisorctl restart vmchecker-iocla 
+```
+
+In case it started but something else is wrong you should check the logging information in the `queue-manager.log` file in the `tester/` folder:
+
+```
+asm@checker:~$ tail -f tester/queue-manager.log 
+PUTTING: local:[/home/asm/tester/tmpunzip/vmchecker-he87iC/build-stderr.vmr] remote:[/home/asm/vmchecker-storer/repo/tema2/[...[/results/build-stderr.vmr]
+PUTTING: local:[/home/asm/tester/tmpunzip/vmchecker-he87iC/vmchecker-stderr.vmr] remote:[/home/asm/vmchecker-storer/repo/tema2/[...]/results/vmchecker-stderr.vmr]
+PUTTING: local:[/home/asm/tester/tmpunzip/vmchecker-he87iC/run-stdout.vmr] remote:[/home/asm/vmchecker-storer/repo/tema2/[...]/results/run-stdout.vmr]
+PUTTING: local:[/home/asm/tester/tmpunzip/vmchecker-he87iC/grade.vmr] remote:[/home/asm/vmchecker-storer/repo/tema2/[...]/results/grade.vmr]
+STORER CALL program [vmchecker-update-db --course_id=IOCLA --user=theodor.stoican --assignment=tema2]
+Cleaning "/home/asm/tester/tmpunzip/vmchecker-he87iC"
+Removing job from the queue
+Waiting for the next job to arrive
+No stale jobs in queue dir "/home/asm/tester/queue"
+Waiting for the next job to arrive
+```
+
+The logging message will provide you with insight regarding the inner workings of the queue manager and the problems encountered. Possible issues may be:
+* incorrect configuration for public key-based SSH connection between the storer and the tester
+* incorrect configuration in the `config` file on the tester system
+* incorrect configuration in the `config` file on the storer system
+* incorrect configuration of the virtual machine: incorrect virtual machine path, absence of VMware Tools, no snapshot
+* incorrect permissions somewhere in the local file system layout for the tester Unix account; most often some files are owned by `root`
